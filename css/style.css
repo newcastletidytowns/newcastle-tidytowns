@@ -55,7 +55,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(250,248,242,.9);backdrop
 .brand svg{flex:none}
 nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
 nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
-nav a:hover,nav a.active{color:var(--gorse)}
+nav a:hover,nav a.active{color:var(--gorse-text,#8a6400)}
 .menu-btn{display:none;background:none;border:1px solid var(--stone);border-radius:8px;padding:8px 12px;font:inherit;font-size:15px}
 
 /* Hero */
@@ -139,7 +139,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--stone);box-shadow:0 8px 20px rgba(22,36,26,.08);padding:6px 0}
   nav.open ul{display:flex}
   nav ul a{display:block;padding:15px 24px;font-size:17px}
-  nav ul a:hover,nav ul a.active{color:var(--gorse)}
+  nav ul a:hover,nav ul a.active{color:var(--gorse-text,#8a6400)}
   .menu-btn{display:inline-block}
   .contact{grid-template-columns:1fr}
   .gallery{grid-template-columns:1fr 1fr}
@@ -211,13 +211,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 [data-season="newyear"] .season-photo .s-ov{background:linear-gradient(105deg,rgba(4,8,22,.72) 0%,rgba(4,8,22,.42) 40%,rgba(4,8,22,.1) 66%,rgba(4,8,22,0) 100%)}
 [data-season="christmas"] .season-photo .s-bg{background-position:right 42%}
 
-/* Justified body text for even left and right edges (added 2026) */
+/* Justified body text for even left and right edges (added 2026; extended sitewide) */
 .hero p.lede,
 .page-hero p,
 .section-head p,
 .project-block p:not(.meta),
 .recurring p,
-.wrap > p{
+.wrap > p,
+main .event p,
+main section p,
+main article p,
+main li > p,
+footer p{
   text-align:justify;
   text-align-last:left;
   -webkit-hyphens:auto;
@@ -238,4 +243,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .xmas-banner .track{animation:none;display:block}
   .xmas-banner .grp + .grp{display:none}
   .xmas-banner .grp .seg + .seg{display:none}
+}
+
+/* Landmark wrapper for the sitewide banner: no visual change */
+.site-notice{display:block;margin:0;padding:0}
+
+/* Phones: narrow columns make justified text gappy, so keep even word spacing */
+@media (max-width:600px){
+  .hero p.lede,.page-hero p,.section-head p,.project-block p:not(.meta),.recurring p,.wrap > p,
+  main .event p,main section p,main article p,main li > p,footer p{text-align:left}
 }
