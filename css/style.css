@@ -253,3 +253,7 @@ footer p{
   .hero p.lede,.page-hero p,.section-head p,.project-block p:not(.meta),.recurring p,.wrap > p,
   main .event p,main section p,main article p,main li > p,footer p{text-align:left}
 }
+
+/* ReNewcastle thank-you note: even edges on wider screens, plain left on phones */
+.thanks-note p{text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto}
+@media (max-width:600px){.thanks-note{padding:18px 18px !important}.thanks-note p{text-align:left}}
