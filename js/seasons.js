@@ -25,6 +25,8 @@
     if(!document.querySelector(".season-greet")){
       var g=document.createElement("div");
       g.className="season-greet";
+      g.setAttribute("role","region");
+      g.setAttribute("aria-label","Seasonal greeting");
       g.textContent=GREET[key]||GREET.autumn;
       document.body.insertBefore(g, document.body.firstChild);
     }
