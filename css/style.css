@@ -197,7 +197,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   --fx:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6 7 4 13 12 22C20 13 18 7 12 2Z' fill='%23e07c22'/%3E%3Cpath d='M12 5V20' stroke='%238a3a11' stroke-width='1'/%3E%3C/svg%3E")}
 [data-season="winter"]{--sg-bg:#3f5f78;--sphoto:url("../images/winter-coast.webp");
   --fx:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 2.5V21.5 M3.8 7.25 20.2 16.75 M20.2 7.25 3.8 16.75'/%3E%3Cpath d='M12 2.5 10 4.8 M12 2.5 14 4.8 M12 21.5 10 19.2 M12 21.5 14 19.2 M20.2 16.75 17.6 16.4 M20.2 16.75 19.9 14.1 M3.8 7.25 6.4 7.6 M3.8 7.25 4.1 9.9 M20.2 7.25 17.6 7.6 M20.2 7.25 19.9 9.9 M3.8 16.75 6.4 16.4 M3.8 16.75 4.1 14.1'/%3E%3C/svg%3E")}
-[data-season="christmas"]{--sg-bg:#a32f2f;--sphoto:url("../images/xmas-sleigh-aurora.webp");
+[data-season="christmas"]{--sg-bg:#a32f2f;--sphoto:url("../images/xmas-night-sky.webp");
   --fx:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 2.5V21.5 M3.8 7.25 20.2 16.75 M20.2 7.25 3.8 16.75'/%3E%3Cpath d='M12 2.5 10 4.8 M12 2.5 14 4.8 M12 21.5 10 19.2 M12 21.5 14 19.2 M20.2 16.75 17.6 16.4 M20.2 16.75 19.9 14.1 M3.8 7.25 6.4 7.6 M3.8 7.25 4.1 9.9 M20.2 7.25 17.6 7.6 M20.2 7.25 19.9 9.9 M3.8 16.75 6.4 16.4 M3.8 16.75 4.1 14.1'/%3E%3C/svg%3E")}
 [data-season="spring"]{--sg-bg:#4d6b34;--sphoto:url("../images/spring-crocus.webp");
   --fx:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='12' cy='12' rx='6' ry='10' fill='%23f0a9c6' stroke='%23d87aa0' stroke-width='1'/%3E%3C/svg%3E")}
@@ -257,3 +257,28 @@ footer p{
 /* ReNewcastle thank-you note: even edges on wider screens, plain left on phones */
 .thanks-note p{text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto}
 @media (max-width:600px){.thanks-note{padding:18px 18px !important}.thanks-note p{text-align:left}}
+
+/* Christmas: Santa's sleigh and reindeer fly across the moonlit sky (decorative) */
+.xs-fly{position:absolute;top:5%;left:0;width:clamp(230px,30vw,430px);z-index:1;pointer-events:none;
+  transform:translateX(110vw);animation:xsFly 26s linear infinite}
+.xs-fly img{display:block;width:100%;height:auto;
+  filter:drop-shadow(0 0 1.5px rgba(205,222,255,.95)) drop-shadow(0 0 10px rgba(150,185,255,.55));
+  animation:xsBob 1.6s ease-in-out infinite}
+@keyframes xsFly{0%{transform:translate(105vw,40px)}35%{transform:translate(45vw,0)}70%{transform:translate(-115%,34px)}70.01%,100%{transform:translate(105vw,40px)}}
+@keyframes xsBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-1deg)}}
+@media (max-width:700px){.xs-fly{top:2%;width:240px}}
+@media (prefers-reduced-motion:reduce){
+  .xs-fly{animation:none;transform:none;left:auto;right:4%;top:6%}
+  .xs-fly img{animation:none}
+}
+
+/* Pause / play button for the banner animations */
+.motion-toggle{position:absolute;right:16px;bottom:16px;z-index:3;display:inline-flex;align-items:center;gap:6px;
+  min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.7);
+  background:rgba(8,14,30,.72);color:#fff;font:inherit;font-size:.9rem;font-weight:500;cursor:pointer;text-shadow:none}
+.motion-toggle span{font-size:.75rem;letter-spacing:-1px}
+.motion-toggle:hover{background:rgba(8,14,30,.9)}
+.motion-toggle:focus-visible{outline:3px solid #f2c14e;outline-offset:3px}
+.motion-paused .season-photo *,.motion-paused .season-fx,.motion-paused .season-fx *{animation-play-state:paused !important}
+@media (max-width:600px){.motion-toggle{right:12px;bottom:12px;font-size:.85rem;padding:7px 12px}}
+@media (prefers-reduced-motion:reduce){.motion-toggle{display:none}}
