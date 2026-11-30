@@ -35,11 +35,29 @@
       var photo=document.createElement("div");
       photo.className="season-photo"; photo.setAttribute("aria-hidden","true");
       photo.innerHTML='<div class="s-bg"></div><div class="s-ov"></div>';
+      if(key==="christmas"){
+        photo.innerHTML+='<div class="xs-fly"><img src="images/xmas-sleigh-silhouette.webp" alt="" width="672" height="185" decoding="async"></div>';
+      }
       var fx=document.createElement("div");
       fx.className="season-fx"; fx.setAttribute("aria-hidden","true");
       fx.innerHTML=new Array(11).join("<span></span>");
       hero.insertBefore(fx, hero.firstChild);
       hero.insertBefore(photo, hero.firstChild);
+      /* Pause / play control for the moving decoration (WCAG 2.2.2) */
+      var KEY="ntt-motion-paused", root=document.documentElement, paused=false;
+      try{ paused = localStorage.getItem(KEY)==="1"; }catch(e){}
+      var btn=document.createElement("button");
+      btn.type="button"; btn.className="motion-toggle";
+      function sync(){
+        root.classList.toggle("motion-paused", paused);
+        btn.innerHTML='<span aria-hidden="true">'+(paused?"\u25B6":"\u275A\u275A")+'</span> '+(paused?"Play animations":"Pause animations");
+      }
+      btn.addEventListener("click", function(){
+        paused=!paused; sync();
+        try{ localStorage.setItem(KEY, paused ? "1" : "0"); }catch(e){}
+      });
+      sync();
+      hero.appendChild(btn);
     }
   }
   if(document.readyState!=="loading") build();
