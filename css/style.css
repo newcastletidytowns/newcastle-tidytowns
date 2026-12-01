@@ -273,12 +273,16 @@ footer p{
 }
 
 /* Pause / play button for the banner animations */
-.motion-toggle{position:absolute;right:16px;bottom:16px;z-index:3;display:inline-flex;align-items:center;gap:6px;
+.motion-toggle,.music-toggle{display:inline-flex;align-items:center;gap:6px;
   min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.7);
   background:rgba(8,14,30,.72);color:#fff;font:inherit;font-size:.9rem;font-weight:500;cursor:pointer;text-shadow:none}
-.motion-toggle span{font-size:.75rem;letter-spacing:-1px}
-.motion-toggle:hover{background:rgba(8,14,30,.9)}
-.motion-toggle:focus-visible{outline:3px solid #f2c14e;outline-offset:3px}
+.motion-toggle span,.music-toggle span{font-size:.75rem;letter-spacing:-1px}
+.motion-toggle:hover,.music-toggle:hover{background:rgba(8,14,30,.9)}
+.motion-toggle:focus-visible,.music-toggle:focus-visible{outline:3px solid #f2c14e;outline-offset:3px}
 .motion-paused .season-photo *,.motion-paused .season-fx,.motion-paused .season-fx *{animation-play-state:paused !important}
-@media (max-width:600px){.motion-toggle{right:12px;bottom:12px;font-size:.85rem;padding:7px 12px}}
+@media (max-width:600px){.hero-controls{right:12px;bottom:12px}.motion-toggle,.music-toggle{font-size:.85rem;padding:7px 12px}}
 @media (prefers-reduced-motion:reduce){.motion-toggle{display:none}}
+
+/* Banner buttons: music + pause, side by side in the corner */
+.hero-controls{position:absolute;right:16px;bottom:16px;z-index:3;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.music-toggle span{font-size:.95rem;letter-spacing:0}

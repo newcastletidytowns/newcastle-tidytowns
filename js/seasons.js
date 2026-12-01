@@ -57,7 +57,21 @@
         try{ localStorage.setItem(KEY, paused ? "1" : "0"); }catch(e){}
       });
       sync();
-      hero.appendChild(btn);
+      var ctr=document.createElement("div"); ctr.className="hero-controls";
+      ctr.appendChild(btn); hero.appendChild(ctr);
+      /* Optional Christmas music: nothing downloads or plays until pressed */
+      if(key==="christmas"){
+        var mb=document.createElement("button"), au=null, playing=false;
+        mb.type="button"; mb.className="music-toggle";
+        function msync(){ mb.innerHTML='<span aria-hidden="true">'+(playing?"\u25A0":"\u266B")+'</span> '+(playing?"Stop music":"Play Christmas music"); }
+        mb.addEventListener("click", function(){
+          if(!au){ au=new Audio("audio/jingle-bells.mp3"); au.loop=true; au.volume=0.35; }
+          if(playing){ au.pause(); playing=false; }
+          else { var p=au.play(); playing=true; if(p&&p.catch){ p.catch(function(){ playing=false; msync(); }); } }
+          msync();
+        });
+        msync(); ctr.insertBefore(mb, btn);
+      }
     }
   }
   if(document.readyState!=="loading") build();
