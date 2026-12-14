@@ -264,7 +264,7 @@ footer p{
 .xs-fly img{display:block;width:100%;height:auto;
   filter:drop-shadow(0 0 1.5px rgba(205,222,255,.95)) drop-shadow(0 0 10px rgba(150,185,255,.55));
   animation:xsBob 1.6s ease-in-out infinite}
-@keyframes xsFly{0%{transform:translate(105vw,40px)}35%{transform:translate(45vw,0)}70%{transform:translate(-115%,34px)}70.01%,100%{transform:translate(105vw,40px)}}
+@keyframes xsFly{0%{transform:translate(105vw,40px);opacity:1}35%{transform:translate(45vw,0);opacity:1}70%{transform:translate(-115%,34px);opacity:1}70.5%{transform:translate(-115%,34px);opacity:0}71%{transform:translate(105vw,40px);opacity:0}99%{transform:translate(105vw,40px);opacity:0}100%{transform:translate(105vw,40px);opacity:1}}
 @keyframes xsBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-1deg)}}
 @media (max-width:700px){.xs-fly{top:2%;width:240px}}
 @media (prefers-reduced-motion:reduce){
